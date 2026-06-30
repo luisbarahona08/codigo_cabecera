@@ -21,3 +21,16 @@ int main()
 
     printf("=== Datos en la memoria ===\n\n");
     mostrarAlumno(p1, 2);
+ guardarArchivo(p1, 2);
+ 
+    printf("\n=== Contenido del archivo ===\n\n");
+    leerArchivo();
+ 
+    printf("Ingrese el nombre a buscar: ");
+    fgets(nombreBuscado, 50, stdin);
+    nombreBuscado[strcspn(nombreBuscado, "\n")] = '\0';
+ 
+    buscarAlumno(nombreBuscado);
+ 
+    return 0;
+}
