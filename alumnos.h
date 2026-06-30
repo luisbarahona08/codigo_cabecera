@@ -14,3 +14,16 @@ typedef struct
     Direccion direccion;
     int edad;
 } Alumno;
+
+
+
+void mostrarAlumno(Alumno *a, int tam);
+void guardarArchivo(Alumno *a, int tam);
+void leerArchivo(void);
+void buscarAlumno(char *nombreBuscado);
+
+
+#endif
+
+
+ 
