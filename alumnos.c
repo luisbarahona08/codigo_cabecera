@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <string.h>
-#include "alumno.h"
+#include "alumnos.h"
 
 void mostrarAlumno(Alumno *a, int tam)
 {
