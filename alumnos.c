@@ -50,3 +50,45 @@ void leerArchivo(void)
     }
     fclose(archivo);
 }
+
+ 
+void buscarAlumno(char *nombreBuscado)
+{
+    FILE *archivo = fopen("alumnos.csv", "r");
+    if (archivo == NULL)
+    {
+        printf("No se pudo abrir el archivo.\n");
+        return;
+    }
+ 
+    Alumno alumno;
+    int encontrado = 0;
+ 
+    while (fscanf(archivo, " %49[^;]; %49[^;]; %d; %49[^;]; %d\n",
+                  alumno.nombre,
+                  alumno.direccion.callePrincipal,
+                  &alumno.direccion.numeroCasa,
+                  alumno.direccion.calleSecundaria,
+                  &alumno.edad) == 5)
+    {
+        if (strcmp(alumno.nombre, nombreBuscado) == 0)
+        {
+            printf("Registro encontrado\n");
+            printf("Nombre: %s\n", alumno.nombre);
+            printf("Direccion: %s %d %s\n",
+                   alumno.direccion.callePrincipal,
+                   alumno.direccion.numeroCasa,
+                   alumno.direccion.calleSecundaria);
+            printf("Edad: %d\n", alumno.edad);
+            printf("---------------------------\n");
+            encontrado = 1;
+            break;
+        }
+    }
+ 
+    if (!encontrado)
+        printf("No existe el nombre buscado\n");
+ 
+    fclose(archivo);
+}
+ 
