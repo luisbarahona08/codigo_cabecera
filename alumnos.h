@@ -25,5 +25,3 @@ void buscarAlumno(char *nombreBuscado);
 
 #endif
 
-
- 
