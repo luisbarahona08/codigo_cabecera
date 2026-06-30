@@ -15,8 +15,6 @@ typedef struct
     int edad;
 } Alumno;
 
-
-
 void mostrarAlumno(Alumno *a, int tam);
 void guardarArchivo(Alumno *a, int tam);
 void leerArchivo(void);

@@ -1,0 +1,52 @@
+#include <stdio.h>
+#include <string.h>
+#include "alumno.h"
+
+void mostrarAlumno(Alumno *a, int tam)
+{
+    for (int i = 0; i < tam; i++)
+    {
+        printf("Nombre: %s\n", a[i].nombre);
+        printf("Direccion: %s %d %s\n",
+               a[i].direccion.callePrincipal,
+               a[i].direccion.numeroCasa,
+               a[i].direccion.calleSecundaria);
+        printf("Edad: %d\n\n", a[i].edad);
+    }
+}
+
+void guardarArchivo(Alumno *a, int tam)
+{
+    FILE *archivo = fopen("alumnos.csv", "w");
+    if (archivo == NULL)
+    {
+        printf("Error al abrir el archivo.\n");
+        return;
+    }
+    for (int i = 0; i < tam; i++)
+    {
+        fprintf(archivo, "%s; %s; %d; %s; %d\n",
+                a[i].nombre,
+                a[i].direccion.callePrincipal,
+                a[i].direccion.numeroCasa,
+                a[i].direccion.calleSecundaria,
+                a[i].edad);
+    }
+    fclose(archivo);
+}
+
+void leerArchivo(void)
+{
+    FILE *archivo = fopen("alumnos.csv", "r");
+    if (archivo == NULL)
+    {
+        printf("No se pudo abrir el archivo.\n");
+        return;
+    }
+    char linea[200];
+    while (fgets(linea, sizeof(linea), archivo) != NULL)
+    {
+        printf("%s", linea);
+    }
+    fclose(archivo);
+}
